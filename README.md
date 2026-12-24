@@ -1,2 +1,109 @@
-# SC
-Star Citizen Telemetry App Project
+# SC — Star Citizen Telemetry App Project
+
+## Overview
+
+SC is a planned native Android companion application for Star Citizen that extends the game's cockpit onto external tablets using the official Star Citizen telemetry API introduced in Alpha 5.0.
+
+The primary use case is a two-tablet setup alongside a gaming PC:
+
+- **Tablet 1 — Telemetry:** A dedicated, read-only display of live ship and player information.
+- **Tablet 2 — Controls:** An interactive touchscreen panel that sends supported game commands and reflects the game's current state.
+
+Both tablets will run the same Android application and connect independently to the Star Citizen game client over the local network.
+
+## Functional scope
+
+### Telemetry display
+
+The application will provide configurable, real-time instrument panels for information exposed by the telemetry API, potentially including:
+
+- Ship identification, velocity, flight mode, and G-force
+- Shield strength, including individual shield faces where available
+- Hydrogen and quantum fuel
+- Thruster boost reserves
+- Weapon, capacitor, and countermeasure status
+- Ship power status and system warnings
+- Quantum travel status and destination
+- Player health, oxygen, hunger, thirst, and location
+- Optional client and server performance statistics
+
+The display should adapt to the player's current situation, such as piloting a ship or being on foot. Unsupported or unavailable readings should be clearly indicated rather than presented as live data.
+
+### Interactive control panel
+
+The application will provide configurable touchscreen buttons for game actions exposed by the official telemetry API. Potential categories include:
+
+- Ship power and systems
+- Flight modes and flight assistance
+- Landing gear and landing-related controls
+- Combat systems
+- Doors and lights
+- Quantum travel
+
+Where corresponding telemetry is available, buttons will visually reflect the actual in-game state, including changes made using the keyboard, joystick, or other controls. Each button will invoke an explicitly selected, supported game action; the application will not automate gameplay.
+
+### Application modes
+
+A single installable APK will support three independently configurable modes:
+
+| Mode | Purpose |
+| --- | --- |
+| Telemetry | Read-only instrument dashboard |
+| Controls | Interactive touchscreen control panel |
+| Combined | Live instruments and controls on one device |
+
+The interface will prioritize landscape tablets, legibility at a glance, large touch targets, and customizable layouts. Ship-specific profiles may be added for different cockpit configurations.
+
+## Proposed architecture
+
+```mermaid
+flowchart TD
+    PC["Gaming PC — Star Citizen"]
+    API["Official local telemetry service<br/>gRPC · TCP port 2942"]
+    T1["Android tablet 1<br/>Live telemetry dashboard"]
+    T2["Android tablet 2<br/>Interactive control panel"]
+    PC <--> API
+    API --> T1
+    API <--> T2
+```
+
+- **Platform:** Native Android application, with Kotlin as the proposed implementation language.
+- **Integration:** CIG's official Star Citizen SDK, Protocol Buffers definitions, and gRPC telemetry service.
+- **Connection:** The gaming PC's local network address, telemetry port, and game-generated passphrase.
+- **Communication:** Direct connections from each tablet to the game client; no separate PC-side application or cloud service is planned for the initial version.
+- **Configuration:** Each tablet maintains its own display mode, layout, and connection settings.
+- **Security:** Restrict the unencrypted telemetry connection to trusted local networks, do not expose the port to the internet, and keep passphrases out of source control and logs. Game Telemetry Actions must be enabled in-game to use supported controls.
+
+The precise data fields and available actions will be validated against the SDK for the target Star Citizen release. Compatibility may require updates following game patches.
+
+## Development roadmap
+
+| Milestone | Scope |
+| --- | --- |
+| 1. Foundation | Establish the Android project, SDK integration, connection settings, authentication, and basic telemetry streaming. Validate using the SDK mock server and a running game client. |
+| 2. Telemetry dashboard | Implement live ship and player instruments, connection status, and unavailable-data handling. |
+| 3. Control panel | Implement supported actions, state-aware buttons, action-result handling, and read-only mode. |
+| 4. Customization | Add configurable layouts, device modes, and ship-specific profiles. |
+| 5. Release | Build and test the APK, provide setup documentation, and publish installable releases. |
+
+## Project management
+
+Development will be managed through this GitHub repository using:
+
+- **Issues** for requirements, enhancements, defects, and development tasks.
+- **Milestones and Projects** for roadmap and progress tracking.
+- **Branches and pull requests** for reviewed, incremental changes.
+- **GitHub Actions** for planned automated builds and tests.
+- **GitHub Releases** for distributing Android APKs and release notes.
+
+## Project resources
+
+- [Official Star Citizen SDK documentation](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/)
+- [Official Star Citizen telemetry API](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/telemetry/)
+- [CIG open-source SDK repository](https://github.com/cig-oss/starcitizen-sdk)
+
+## Status
+
+**Planning and requirements.** Application development and device testing have not yet begun.
+
+This is an unofficial companion application project. It is not affiliated with or endorsed by Cloud Imperium Games.
