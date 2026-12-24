@@ -53,6 +53,32 @@ When data is unavailable, disconnected, or stale, explicitly indicate that state
 
 API references: [ActorVitals](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/actorvitals/), [ActorFrame](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/actorframe/), [ActorLocation](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/actorlocation/), [ActorEnvironment](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/actorenvironment/), [ActorContract](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/actorcontract/), [ContractDetails](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/contractdetails/), and [ContractObjective](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/contractobjective/).
 
+#### Display priority and environmental telemetry
+
+Arrange the read-only screen by potential impact on the player, with the greatest screen space reserved for immediate survival threats. Proposed default allocation for the landscape player view is approximately 50–55% survival, 30–35% operational, and 10–15% contextual information.
+
+| Priority | Information | Default presentation |
+| --- | --- | --- |
+| 1 — Critical survival | Helmet on/off/unknown; breathable atmosphere; health; blood oxygen; core body temperature; external temperature; ambient radiation rate; atmospheric pressure | Large, high-contrast, instantly readable indicators. Give helmet state, health and oxygen the strongest emphasis. Keep environmental readings together. |
+| 2 — Operational / affects the player | Heart rate; hunger; hydration; intoxication severity; CrimeStat; armistice-zone status; tracked mission title, current objective, objective progress and countdown when applicable | Medium-sized gauges and a dedicated mission panel. |
+| 3 — Context / nice to know | Named location hierarchy; local gravity; server FPS | Compact persistent header or footer. |
+
+A metric in a lower tier may become urgent: for example, near-depleted food or hydration or an overdose must escalate to a prominent survival warning when validated game-state thresholds are available. Use explicit labels and symbols in addition to color. Do not guess danger thresholds from real-world medicine or physics; validate against Star Citizen behavior and the target SDK.
+
+Additional supported fields:
+
+- External temperature: `actor.environment.external_temperature` (°C).
+- Ambient radiation rate: `actor.environment.ambient_radiation_rate`; validate the game's units and scale before labeling or applying thresholds.
+- Atmospheric pressure: `actor.vitals.pressure` (atm).
+- Local gravity: `actor.vitals.gravity` (G).
+- CrimeStat: `actor.state.crime_stat`.
+- Armistice-zone status: `actor.state.location.armistice_zone`.
+- Server FPS: `game.debug.server.fps` (only when telemetry debug information is enabled and the server reports the statistic).
+
+Latency and aUEC balance are explicitly outside the read-only display scope. The unavailable sickness and personal-weapons fields remain omitted. The high-priority helmet indicator remains a design requirement but must indicate UNKNOWN unless a reliable helmet status source becomes available.
+
+References: [ServerPerformance](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/serverperformance/) and [GameDebugInfo](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/gamedebuginfo/).
+
 ### Interactive control panel
 
 The application will provide configurable touchscreen buttons for game actions exposed by the official telemetry API. Potential categories include:
