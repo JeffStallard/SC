@@ -27,7 +27,7 @@ The application will provide configurable, real-time instrument panels for infor
 - Player health, oxygen, hunger, thirst, and location
 - Optional client and server performance statistics
 
-The display should adapt to the player's current situation, such as piloting a ship or being on foot. Unsupported or unavailable readings should be clearly indicated rather than presented as live data.
+The display may reflect the player's current situation, such as piloting a ship or being on foot, but persistent player-status fields must remain in their fixed screen positions. Unsupported or unavailable readings should be clearly indicated rather than presented as live data.
 
 #### Persistent player-status panel
 
@@ -55,7 +55,7 @@ API references: [ActorVitals](https://developers.robertsspaceindustries.com/sc/s
 
 #### Display priority and environmental telemetry
 
-Arrange the read-only screen by potential impact on the player, with the greatest screen space reserved for immediate survival threats. Proposed default allocation for the landscape player view is approximately 50–55% survival, 30–35% operational, and 10–15% contextual information.
+Arrange the read-only screen by potential impact on the player, with the greatest screen space reserved for immediate survival threats. Proposed default allocation for the landscape player view is approximately 50–55% survival, 30–35% operational, and 10–15% contextual information. **Fixed-position layout:** every field retains its assigned location, dimensions, and reading order regardless of changing values, warning severity, player activity, missing data, or mission state. Empty or unavailable fields retain their space rather than collapsing. Layout changes occur only through deliberate configuration, not automatically during gameplay.
 
 | Priority | Information | Default presentation |
 | --- | --- | --- |
@@ -63,7 +63,7 @@ Arrange the read-only screen by potential impact on the player, with the greates
 | 2 — Operational / affects the player | Heart rate; hunger; hydration; intoxication severity; CrimeStat; armistice-zone status; tracked mission title, current objective, objective progress and countdown when applicable | Medium-sized gauges and a dedicated mission panel. |
 | 3 — Context / nice to know | Named location hierarchy; local gravity; server FPS | Compact persistent header or footer. |
 
-A metric in a lower tier may become urgent: for example, near-depleted food or hydration or an overdose must escalate to a prominent survival warning when validated game-state thresholds are available. Use explicit labels and symbols in addition to color. Do not guess danger thresholds from real-world medicine or physics; validate against Star Citizen behavior and the target SDK.
+A metric in a lower tier may become urgent: for example, near-depleted food or hydration or an overdose must be highlighted in its existing location when validated game-state thresholds are available. Change color, icon, severity label, or border within the fixed field; do not automatically move, resize, hide, reorder, or duplicate fields. Use explicit labels and symbols in addition to color. Do not guess danger thresholds from real-world medicine or physics; validate against Star Citizen behavior and the target SDK.
 
 Additional supported fields:
 
