@@ -114,6 +114,21 @@ A prominent, permanently positioned defensive-status panel must display hull/veh
 
 Use the space formerly proposed for power allocation to display the fixed-position clickable command buttons and state-aware toggles described above. Since the SDK does not expose actual current power-pip allocations and adjustment actions are unconfirmed, omit the pip panel entirely from this design. The supported system power on/off toggles may remain. Do not simulate or infer allocation values.
 
+##### Graphical button states
+
+Use distinctive, purpose-specific icons to make controls visually distinguishable at a glance. Icons must change shape or orientation to depict actual telemetry-confirmed state when appropriate; color and text labels reinforce the state rather than being the sole signal. Button positions and footprints stay fixed.
+
+| Control | Graphical treatment |
+| --- | --- |
+| Hail ATC | Radio with broadcast waves; a momentary command button, not an on/off switch. Do not imply that ATC has granted clearance. |
+| Landing gear | Gear strut/wheel folded horizontally for UP (retracted); strut/wheel vertically deployed for DOWN. Show a distinct labeled transition when deploying/retracting. |
+| VTOL | Engine/nozzle with exhaust directed horizontally in normal flight and vertically downward in VTOL mode; show an explicit transitioning state when moving between orientations. |
+| Exterior doors | A pair of exterior doors visibly closed together or opened apart, with a corresponding CLOSED/OPEN label. |
+| Door locks | Closed-shackle padlock for LOCKED; visibly open shackle for UNLOCKED. |
+| Exterior lights | Flashlight icon without rays for OFF; illuminated flashlight with visible outward rays for ON. |
+
+Provide clear UNKNOWN or UNAVAILABLE icon/label variants when the current state is not reliably reported or the control is not supported. Preserve a readable label on each graphical button. Use independently received telemetry for state-aware icons, not optimistic changes based solely on the last button press.
+
 References: [VehicleState](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/vehiclestate/), [VehicleShields](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/vehicleshields/), [VehiclePowerState](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/vehiclepowerstate/), and [Telemetry service](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/telemetry/).
 
 ### Application modes
