@@ -90,14 +90,14 @@ The application will provide configurable touchscreen buttons for game actions e
 - Doors and lights
 - Quantum travel
 
-Where corresponding telemetry is available, buttons will visually reflect the actual in-game state, including changes made using the keyboard, joystick, or other controls. Each button will invoke an explicitly selected, supported game action; the application will not automate gameplay.
+Where corresponding telemetry is available, buttons will visually reflect the actual in-game state, including changes made using the keyboard, joystick, or other controls. Each button will invoke an explicitly selected, supported game action or one deliberately configured ordinary keyboard binding; the application will not automate gameplay.
 
 #### Flight Interactive cockpit layout
 
 Combine read-only ship information with clickable controls. Use three visual element types: read-only instruments, momentary command buttons, and state-aware buttons/toggles. Preserve consistent positions and color conventions, with visually distinct controls and instruments. The primary cockpit page should prioritize frequently used ship controls; additional specialized pages may be designed later.
 
 - **Ship context:** controlled vehicle's name/type, current seat/role where reported, hydrogen and quantum fuel, and other selected flight readings. The current SDK reports vehicle data while controlling a vehicle, not necessarily merely while physically aboard.
-- **Landing and access controls:** hail ATC; landing gear; VTOL; exterior doors and lights; door locking and Port Lock (lock/unlock vehicle item ports, separate from door locks). Validate the availability of each action in the running game's `ListTriggerableActions` response. Door state is exposed; Port Lock state and ATC clearance state are not documented as live fields. Port Lock is a known game control, but its availability and effectiveness through the current live telemetry action API must be tested. Keep it as an unconfirmed control without a purported live lock state until verified. Never treat a sent hail request as confirmed clearance.
+- **Landing and access controls:** hail ATC; landing gear; VTOL; exterior doors and lights; door locking and Port Lock (lock/unlock vehicle item ports, separate from door locks). Validate the availability of each action in the running game's `ListTriggerableActions` response. Door state is exposed; Port Lock state and ATC clearance state are not documented as live fields. Port Lock is a known game control, but its availability and effectiveness through the current live telemetry action API must be tested. Keep it without a purported live lock state; if the telemetry action cannot be verified, offer a configured keyboard binding only when a supported input transport is available. Never treat a sent hail request as confirmed clearance.
 - **Flight controls:** coupled mode, cruise, G-Safe, ESP, speed limiter, quantum drive, and other supported actions. Master Mode is excluded from both the controls and status indicators because the player controls it with the joystick and monitors it on the game HUD.
 - **Power controls:** supported system on/off toggles only; no power-pip allocation panel. Commands must be explicitly user-triggered, not automated, and state indicators must follow independently reported telemetry.
 
@@ -138,14 +138,26 @@ Provide the following five requested actions for on-foot and EVA gameplay, in fi
 | Requested action | Current API evidence and behavior |
 | --- | --- |
 | Toggle Helmet | `toggleEquipHelmet` is reported in a community-captured 5.0 LIVE action catalog. Validate that the official action RPC accepts it in applicable contexts. The actor telemetry schema does not establish helmet placement; do not infer ON/OFF from issuing the command. |
-| Change Fire Mode (Select Fire / Cycle Fire Mode) | Cycle the currently equipped FPS weapon between its available firing modes (e.g., semi-automatic, burst, and full automatic). This is the in-game Change Fire Mode binding, not the ship master mode or staggered-fire setting. No matching command was identified in the captured 5.0 LIVE action catalog; CIG limits the official action catalog to non-combat actions. No personal weapon fire-mode state is documented. Validate runtime availability and keep disabled unless officially supported. |
+| Change Fire Mode (Select Fire / Cycle Fire Mode) | Cycle the currently equipped FPS weapon between its available firing modes (e.g., semi-automatic, burst, and full automatic). This is the in-game Change Fire Mode binding, not the ship master mode or staggered-fire setting. No matching command was identified in the captured 5.0 LIVE action catalog; CIG limits the official action catalog to non-combat actions. No personal weapon fire-mode state is documented. Validate runtime availability; offer a configured ordinary keyboard binding as a fallback if permitted and compatible. No state is inferred from the keystroke. |
 | Activate Flashlight | `toggle_flashlight` appears in the captured action catalog. Treat as an on/off command; validate in the live game. No confirmed personal flashlight state is exposed by the documented actor schema. |
-| Equip MedPen | Requested, but no corresponding action has been identified in the captured catalog. Validate in the live game; equip only, do not automatically administer a MedPen. |
+| Equip MedPen | Requested, but no corresponding action has been identified in the captured catalog. Validate in the live game; offer a configured ordinary keyboard binding as a fallback if permitted and compatible. Equip only; do not automatically administer a MedPen. |
 | Wipe Visor | `visor_wipe` appears in the captured action catalog. Momentary, one command per completed tap. |
 
-Discover supported commands using `ListTriggerableActions`; verify identifiers, availability and effectiveness with the target build. Keep unsupported buttons visibly disabled and in their assigned positions until support is established. For actions without independently confirmed resulting state, use momentary press feedback rather than claiming an ON/OFF state. Keep the manual Flight Interactive switch in the common header. Detailed graphical layout and a separate enhancement issue are pending design review.
+Discover supported commands using `ListTriggerableActions`; verify identifiers, availability and effectiveness with the target build. Offer a configurable keyboard fallback for unavailable action API commands; keep the buttons disabled in their assigned positions when neither input method is usable. For actions without independently confirmed resulting state, use momentary press feedback rather than claiming an ON/OFF state. Keep the manual Flight Interactive switch in the common header. Detailed graphical layout and a separate enhancement issue are pending design review.
 
 References: [Official telemetry action documentation](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/telemetry/), [community-captured LIVE action catalog (build 13468618)](https://github.com/Sokren/sc-telemetry-deck/blob/main/schema/actions.json), and [project telemetry inventory](https://github.com/JeffStallard/SC/issues/2).
+
+### Configurable keyboard fallback for interactive buttons
+
+For any requested button in Flight Interactive or FPS Interactive whose game action is not exposed or supported by the official action API, provide an optional **user-configurable key binding**. Allow a single key or simultaneous key combination (for example B, 4, or Alt+H) matching the player's existing Star Citizen bindings. The user can edit or clear the mapping per button in a settings/configuration screen. Store the mapping independently of the fixed cockpit layout.
+
+- Prefer a verified, supported native telemetry action where available. For a button without one, offer Keyboard mapping as a separately configured input method. If neither method is usable, keep its button disabled in its assigned location.
+- A completed deliberate tap sends exactly one bound key/chord through normal supported keyboard input; release the keys and provide local press feedback. Do not automate responses, send sequences/macros, repeat while held, simulate combat input beyond a user's single mapped keypress, or send both the RPC and a keystroke for one tap. Do not automatically fall back after a failed RPC, filtered/rate-limited action, or ambiguous result, which could duplicate the action or defeat game restrictions.
+- A mapped keyboard action is separate from the telemetry API; it does not create new telemetry. For example, FPS Change Fire Mode (commonly B) and Equip MedPen (commonly 4) can be assigned if the game accepts ordinary keyboard input; do not display an unverified fire mode, item state, or other game state. Confirm current bindings in the player's game settings.
+- Prefer a normal paired Bluetooth HID keyboard-device connection from the tablet to the PC, if the Fire HD 10 (11th gen) and Windows support it. Android exposes a Bluetooth HID Device API, but actual Fire OS device/profile support must be tested. If that approach is unavailable, assess an optional authenticated local Windows keyboard-input receiver using only supported, ordinary OS input mechanisms; require compatibility and authorization review with the game's rules and anti-cheat before use. Do not bypass game protections, inject into the game process, or attempt to evade input filtering. If an input transport is not allowed or fails compatibility testing, leave affected controls unavailable.
+- Restrict the input connection to the user's paired/trusted PC; require deliberate configuration, avoid remote internet access, and never queue or replay old actions. If disconnected, unpaired, or otherwise unusable, visibly disable mapped controls while preserving their places. Keep the read-only tablet unaffected.
+
+References: [Android Bluetooth HID Device API](https://developer.android.com/reference/android/bluetooth/BluetoothHidDevice), [Windows standard input API](https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-sendinput), [CIG Easy Anti-Cheat guidance](https://support.robertsspaceindustries.com/hc/en-us/articles/4412282759191-Easy-Anti-Cheat). Keyboard-input compatibility is not yet verified on the target devices or game build.
 
 ### Application modes
 
@@ -178,7 +190,7 @@ flowchart TD
 - **Platform:** Native Android application, with Kotlin as the proposed implementation language.
 - **Integration:** CIG's official Star Citizen SDK, Protocol Buffers definitions, and gRPC telemetry service.
 - **Connection:** The gaming PC's local network address, telemetry port, and game-generated passphrase.
-- **Communication:** Direct connections from each tablet to the game client; no separate PC-side application or cloud service is planned for the initial version.
+- **Communication:** Direct connections from each tablet to the game client for telemetry and supported actions. A separate optional keyboard-input connection is required for mapped commands (prefer Bluetooth HID; an optional local PC receiver may be assessed if necessary). No cloud service is planned.
 - **Configuration:** Each tablet maintains its own display mode, layout, and connection settings.
 - **Security:** Restrict the unencrypted telemetry connection to trusted local networks, do not expose the port to the internet, and keep passphrases out of source control and logs. Game Telemetry Actions must be enabled in-game to use supported controls.
 
@@ -190,7 +202,7 @@ The precise data fields and available actions will be validated against the SDK 
 | --- | --- |
 | 1. Foundation | Establish the Android project, SDK integration, connection settings, authentication, and basic telemetry streaming. Validate using the SDK mock server and a running game client. |
 | 2. Telemetry dashboard | Implement live ship and player instruments, connection status, and unavailable-data handling. |
-| 3. Flight Interactive | Implement supported cockpit actions, state-aware buttons, action-result handling, and defensive-status instruments. FPS Interactive will be scoped separately. |
+| 3. Flight Interactive | Implement supported cockpit actions, state-aware buttons, action-result handling, defensive-status instruments and the shared manual keyboard-mapping fallback (subject to input compatibility validation). FPS Interactive will be scoped separately. |
 | 4. Customization | Add configurable layouts, device modes, and ship-specific profiles. |
 | 5. Release | Build and test the APK, provide setup documentation, and publish installable releases. |
 
