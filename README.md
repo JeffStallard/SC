@@ -138,7 +138,7 @@ Provide the following five requested actions for on-foot and EVA gameplay, in fi
 | Requested action | Current API evidence and behavior |
 | --- | --- |
 | Toggle Helmet | `toggleEquipHelmet` is reported in a community-captured 5.0 LIVE action catalog. Validate that the official action RPC accepts it in applicable contexts. The actor telemetry schema does not establish helmet placement; do not infer ON/OFF from issuing the command. |
-| Cycle Fire Mode | Requested but not confirmed available; expected to be excluded because CIG limits the official action catalog to non-combat actions. No in-game personal weapon fire-mode state is documented. Do not implement via input injection or another workaround. |
+| Change Fire Mode (Select Fire / Cycle Fire Mode) | Cycle the currently equipped FPS weapon between its available firing modes (e.g., semi-automatic, burst, and full automatic). This is the in-game Change Fire Mode binding, not the ship master mode or staggered-fire setting. No matching command was identified in the captured 5.0 LIVE action catalog; CIG limits the official action catalog to non-combat actions. No personal weapon fire-mode state is documented. Validate runtime availability and keep disabled unless officially supported. |
 | Activate Flashlight | `toggle_flashlight` appears in the captured action catalog. Treat as an on/off command; validate in the live game. No confirmed personal flashlight state is exposed by the documented actor schema. |
 | Equip MedPen | Requested, but no corresponding action has been identified in the captured catalog. Validate in the live game; equip only, do not automatically administer a MedPen. |
 | Wipe Visor | `visor_wipe` appears in the captured action catalog. Momentary, one command per completed tap. |
