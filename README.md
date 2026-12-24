@@ -131,6 +131,22 @@ Provide distinct unknown or unavailable icon variants (for example, a gray icon 
 
 References: [VehicleState](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/vehiclestate/), [VehicleShields](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/vehicleshields/), [VehiclePowerState](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/vehiclepowerstate/), and [Telemetry service](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/telemetry/).
 
+### FPS Interactive — design in progress
+
+Provide the following five requested actions for on-foot and EVA gameplay, in fixed, individually accessible button positions. The read-only player dashboard remains independent. These are requested design requirements, subject to verification in the live game; do not imply that all five commands are currently usable.
+
+| Requested action | Current API evidence and behavior |
+| --- | --- |
+| Toggle Helmet | `toggleEquipHelmet` is reported in a community-captured 5.0 LIVE action catalog. Validate that the official action RPC accepts it in applicable contexts. The actor telemetry schema does not establish helmet placement; do not infer ON/OFF from issuing the command. |
+| Cycle Fire Mode | Requested but not confirmed available; expected to be excluded because CIG limits the official action catalog to non-combat actions. No in-game personal weapon fire-mode state is documented. Do not implement via input injection or another workaround. |
+| Activate Flashlight | `toggle_flashlight` appears in the captured action catalog. Treat as an on/off command; validate in the live game. No confirmed personal flashlight state is exposed by the documented actor schema. |
+| Equip MedPen | Requested, but no corresponding action has been identified in the captured catalog. Validate in the live game; equip only, do not automatically administer a MedPen. |
+| Wipe Visor | `visor_wipe` appears in the captured action catalog. Momentary, one command per completed tap. |
+
+Discover supported commands using `ListTriggerableActions`; verify identifiers, availability and effectiveness with the target build. Keep unsupported buttons visibly disabled and in their assigned positions until support is established. For actions without independently confirmed resulting state, use momentary press feedback rather than claiming an ON/OFF state. Keep the manual Flight Interactive switch in the common header. Detailed graphical layout and a separate enhancement issue are pending design review.
+
+References: [Official telemetry action documentation](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/telemetry/), [community-captured LIVE action catalog (build 13468618)](https://github.com/Sokren/sc-telemetry-deck/blob/main/schema/actions.json), and [project telemetry inventory](https://github.com/JeffStallard/SC/issues/2).
+
 ### Application modes
 
 A single installable APK will support independently configurable display modes. Flight Interactive is the cockpit-control mode; FPS Interactive is a proposed separate mode whose design is not yet finalized:
@@ -139,7 +155,7 @@ A single installable APK will support independently configurable display modes. 
 | --- | --- |
 | Telemetry | Read-only instrument dashboard |
 | Flight Interactive | Interactive ship cockpit panel: defensive status, fuel, and supported flight/system controls |
-| FPS Interactive (proposed) | Interactive panel for on-foot and EVA actions; scope and supported controls to be defined |
+| FPS Interactive (proposed) | Interactive panel for on-foot and EVA actions; initial requested control set defined above, pending live validation and layout design |
 | Combined | Live instruments and controls on one device |
 
 **Manual mode switch:** Both Flight Interactive and FPS Interactive must include a persistent, clearly labeled mode-switch button in the same fixed location in the header. Label the button with the destination mode (FPS Interactive on the Flight screen; Flight Interactive on the FPS screen). A tap changes only the tablet's display mode, never triggers a game action. The player can manually choose either screen regardless of current locomotion or seat state. The manually selected mode must remain selected until the player switches again or explicitly re-enables an optional automatic mode-selection setting, if implemented. Maintain each mode's fixed layout and disable unavailable game controls in the current context. This switch does not affect the independent read-only tablet.
