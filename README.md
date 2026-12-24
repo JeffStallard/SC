@@ -29,6 +29,27 @@ The application will provide configurable, real-time instrument panels for infor
 
 The display should adapt to the player's current situation, such as piloting a ship or being on foot. Unsupported or unavailable readings should be clearly indicated rather than presented as live data.
 
+#### Persistent player-status panel
+
+The read-only telemetry screen must continuously show the following player information whenever a local player exists, including while on foot, in EVA, or piloting a ship. Ship-specific data must not replace this panel.
+
+| Requirement | Display | SDK 5.0 availability |
+| --- | --- | --- |
+| Health | Prominent health gauge | Supported — `actor.vitals.health` |
+| Blood chemistry | Blood oxygen saturation prominently displayed; other chemical levels if available | Oxygen supported — `actor.vitals.oxygen`. Intoxication severity is exposed, but not a full blood-chemistry panel or drug concentrations. |
+| Heart rate | Beats per minute (BPM) | Supported — `actor.vitals.heart_rate` |
+| Equipped gear | Character graphic showing worn and externally carried equipment, excluding contents of leg, core, and backpack storage | Not exposed by the currently documented player telemetry schema; retain as a deferred requirement. |
+| Hunger and thirst | Separate food and hydration gauges | Supported — `actor.vitals.hunger` and `actor.vitals.thirst` |
+| Body temperature | Current core body temperature in degrees Celsius (optional Fahrenheit conversion) | Supported — `actor.vitals.body_temperature` |
+| Sicknesses | Current illnesses or conditions when reported | No dedicated illness or injury list is documented in the current SDK; retain as a deferred requirement. Intoxication may be displayed separately. |
+| Location | Most specific available named location → planet, moon, or station as appropriate → star system | Supported where exposed — `actor.state.location.hierarchy`. Reverse the reported hierarchy for display; do not invent unavailable locations. |
+
+Proposed landscape layout: a persistent location header, a compact vitals column, and a character equipment/status panel. The exact allocation of screen space remains open pending the design of the remaining telemetry panels.
+
+When data is unavailable, disconnected, or stale, explicitly indicate that state rather than displaying zero values, implying a healthy condition, or showing unverified equipment as live data.
+
+API references: [ActorVitals](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/actorvitals/), [ActorFrame](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/actorframe/), and [ActorLocation](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/actorlocation/).
+
 ### Interactive control panel
 
 The application will provide configurable touchscreen buttons for game actions exposed by the official telemetry API. Potential categories include:
