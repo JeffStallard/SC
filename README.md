@@ -142,6 +142,8 @@ A single installable APK will support independently configurable display modes. 
 | FPS Interactive (proposed) | Interactive panel for on-foot and EVA actions; scope and supported controls to be defined |
 | Combined | Live instruments and controls on one device |
 
+**Manual mode switch:** Both Flight Interactive and FPS Interactive must include a persistent, clearly labeled mode-switch button in the same fixed location in the header. Label the button with the destination mode (FPS Interactive on the Flight screen; Flight Interactive on the FPS screen). A tap changes only the tablet's display mode, never triggers a game action. The player can manually choose either screen regardless of current locomotion or seat state. The manually selected mode must remain selected until the player switches again or explicitly re-enables an optional automatic mode-selection setting, if implemented. Maintain each mode's fixed layout and disable unavailable game controls in the current context. This switch does not affect the independent read-only tablet.
+
 The interface will prioritize landscape tablets, legibility at a glance, large touch targets, and customizable layouts. Ship-specific profiles may be added for different cockpit configurations.
 
 ## Proposed architecture
