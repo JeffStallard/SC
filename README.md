@@ -99,7 +99,7 @@ Combine read-only ship information with clickable controls. Use three visual ele
 - **Ship context:** controlled vehicle's name/type, current seat/role where reported, hydrogen and quantum fuel, master mode, and other selected flight readings. The current SDK reports vehicle data while controlling a vehicle, not necessarily merely while physically aboard.
 - **Landing and access controls:** hail ATC; landing gear; VTOL; exterior doors and lights; door locking and component locking. Validate the availability of each action in the running game's `ListTriggerableActions` response. Door state is exposed; component-lock state and ATC clearance state are not documented as live fields. Never treat a sent hail request as confirmed clearance.
 - **Flight controls:** coupled mode, cruise, G-Safe, ESP, speed limiter, navigation/SCM master mode, quantum drive, and other supported actions.
-- **Power controls:** system on/off toggles plus requested power allocation adjustments when supported. Commands must be explicitly user-triggered, not automated, and state indicators must follow independently reported telemetry.
+- **Power controls:** supported system on/off toggles only; no power-pip allocation panel. Commands must be explicitly user-triggered, not automated, and state indicators must follow independently reported telemetry.
 
 #### Hull and shield status — high priority
 
@@ -107,13 +107,12 @@ A prominent, permanently positioned defensive-status panel must display hull/veh
 
 - The current SDK provides normalized aggregate vehicle health (`vehicle.state.health`) and overall shield strength (`vehicle.state.shields.level`), not exact current/max hull or shield hit points. Display live percentages; expose accurate absolute hit-point values only if the game later supplies reliable current and maximum values. Do not derive exact points from static ship specifications or pretend nominal values reflect the actual loadout.
 - Display each available shield face (`vehicle.state.shields.faces`) with directional labels and a graphical representation. Published layouts can contain one bubble, front/back, or four quadrants in Front, Back, Left, Right order. Preserve an identifiable defensive-panel footprint and never invent faces that are not present.
+- Replace the central ship silhouette with three stacked numeric readouts: hull/vehicle health, hydrogen fuel (`vehicle.state.flight.instruments.hydrogen_fuel`), and quantum fuel (`vehicle.state.flight.instruments.quantum_fuel`). The documented fields are normalized values; render percentages and use absolute hull points only if authoritative current/max points become available. Display overall shield strength above or adjacent to the facing graphic.
 - Update colors and values in place based on verified game-state data; explicitly distinguish stale, unavailable, and unsupported data.
 
-#### Power allocation (pips) — high priority, API support pending
+#### Adjacent cockpit controls
 
-Provide a dedicated power-management panel with independently labeled system rows, a graphical indication of current assigned pips and the available/maximum allocation if reported, and increment/decrement controls for each supported adjustable system. The panel should accommodate the current ship's installed systems instead of assuming a universal pip count.
-
-The current SDK's `vehicle.state.power` reports on/off status for powerplants, engines, weapons, coolers, life support, gravity generators, sensors, shield generators, and shield emitters. It does not expose assigned pip counts, total/available pips, or current allocation limits. The runtime action catalog must also be checked for allocation increment/decrement commands. Retain the full pip feature as a high-priority design requirement, but show UNKNOWN/unavailable and disable unsupported adjustment controls unless reliable telemetry and supported actions exist. Do not track button presses as an authoritative allocation because keyboard, MFD, crew, or game-side changes could desynchronize it. Supported power on/off controls may be implemented independently.
+Use the space formerly proposed for power allocation to display the fixed-position clickable command buttons and state-aware toggles described above. Since the SDK does not expose actual current power-pip allocations and adjustment actions are unconfirmed, omit the pip panel entirely from this design. The supported system power on/off toggles may remain. Do not simulate or infer allocation values.
 
 References: [VehicleState](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/vehiclestate/), [VehicleShields](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/vehicleshields/), [VehiclePowerState](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/vehiclepowerstate/), and [Telemetry service](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/telemetry/).
 
