@@ -38,17 +38,20 @@ The read-only telemetry screen must continuously show the following player infor
 | Health | Prominent health gauge | Supported — `actor.vitals.health` |
 | Blood chemistry | Blood oxygen saturation prominently displayed; other chemical levels if available | Oxygen supported — `actor.vitals.oxygen`. Intoxication severity is exposed, but not a full blood-chemistry panel or drug concentrations. |
 | Heart rate | Beats per minute (BPM) | Supported — `actor.vitals.heart_rate` |
-| Equipped gear | Character graphic showing worn and externally carried equipment, excluding contents of leg, core, and backpack storage | Not exposed by the currently documented player telemetry schema; retain as a deferred requirement. |
+| Personal weapons | Compact text list of equipped personal weapons, if exposed; no full-body equipment illustration | Not exposed by the currently documented player telemetry schema; defer pending API support. |
+| Helmet status | Prominent helmet illustration and explicit state label indicating whether the helmet is on the head, on the belt, in the hands, or not equipped/carried | High-priority requirement; helmet presence and placement are not exposed by the currently documented player telemetry schema. Display UNKNOWN until a reliable source is available. |
 | Hunger and thirst | Separate food and hydration gauges | Supported — `actor.vitals.hunger` and `actor.vitals.thirst` |
 | Body temperature | Current core body temperature in degrees Celsius (optional Fahrenheit conversion) | Supported — `actor.vitals.body_temperature` |
 | Sicknesses | Current illnesses or conditions when reported | No dedicated illness or injury list is documented in the current SDK; retain as a deferred requirement. Intoxication may be displayed separately. |
 | Location | Most specific available named location → planet, moon, or station as appropriate → star system | Supported where exposed — `actor.state.location.hierarchy`. Reverse the reported hierarchy for display; do not invent unavailable locations. |
 
-Proposed landscape layout: a persistent location header, a compact vitals column, and a character equipment/status panel. The exact allocation of screen space remains open pending the design of the remaining telemetry panels.
+Proposed landscape layout: a persistent location header, a compact vitals column, and a prominent helmet-status indicator. A personal weapons list may occupy a compact area if reliable data becomes available. The exact allocation of screen space remains open pending the design of the remaining telemetry panels.
+
+**Helmet status — high priority:** The indicator must be instantly recognizable without relying on color alone. Proposed states are HELMET ON (green), HELMET OFF — ON BELT (red), HELMET OFF — IN HANDS (red), HELMET OFF — LOCATION UNKNOWN (red, only if removal is independently confirmed), and HELMET STATUS UNKNOWN (amber). A disconnected or stale stream must not retain an apparently confirmed HELMET ON state. Do not infer helmet state from oxygen saturation, environmental conditions, or a previously issued helmet action. The SDK does expose `actor.environment.breathable_atmosphere`, which can provide a separate breathable/unbreathable atmosphere warning, but cannot establish helmet placement. Validate any future helmet status source before implementation.
 
 When data is unavailable, disconnected, or stale, explicitly indicate that state rather than displaying zero values, implying a healthy condition, or showing unverified equipment as live data.
 
-API references: [ActorVitals](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/actorvitals/), [ActorFrame](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/actorframe/), and [ActorLocation](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/actorlocation/).
+API references: [ActorVitals](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/actorvitals/), [ActorFrame](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/actorframe/), [ActorLocation](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/actorlocation/), and [ActorEnvironment](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/actorenvironment/).
 
 ### Interactive control panel
 
