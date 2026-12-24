@@ -7,7 +7,7 @@ SC is a planned native Android companion application for Star Citizen that exten
 The primary use case is a two-tablet setup alongside a gaming PC:
 
 - **Tablet 1 — Telemetry:** A dedicated, read-only display of live ship and player information.
-- **Tablet 2 — Controls:** An interactive touchscreen panel that sends supported game commands and reflects the game's current state.
+- **Tablet 2 — Interactive:** A touchscreen panel that sends supported game commands and reflects the game's current state. Flight Interactive is the cockpit mode; a separate FPS Interactive mode for on-foot and EVA use is under design.
 
 Both tablets will run the same Android application and connect independently to the Star Citizen game client over the local network.
 
@@ -79,7 +79,7 @@ Latency and aUEC balance are explicitly outside the read-only display scope. The
 
 References: [ServerPerformance](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/serverperformance/) and [GameDebugInfo](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/gamedebuginfo/).
 
-### Interactive control panel
+### Flight Interactive
 
 The application will provide configurable touchscreen buttons for game actions exposed by the official telemetry API. Potential categories include:
 
@@ -92,7 +92,7 @@ The application will provide configurable touchscreen buttons for game actions e
 
 Where corresponding telemetry is available, buttons will visually reflect the actual in-game state, including changes made using the keyboard, joystick, or other controls. Each button will invoke an explicitly selected, supported game action; the application will not automate gameplay.
 
-#### Proposed interactive cockpit layout
+#### Flight Interactive cockpit layout
 
 Combine read-only ship information with clickable controls. Use three visual element types: read-only instruments, momentary command buttons, and state-aware buttons/toggles. Preserve consistent positions and color conventions, with visually distinct controls and instruments. The primary cockpit page should prioritize frequently used ship controls; additional specialized pages may be designed later.
 
@@ -133,12 +133,13 @@ References: [VehicleState](https://developers.robertsspaceindustries.com/sc/sdk/
 
 ### Application modes
 
-A single installable APK will support three independently configurable modes:
+A single installable APK will support independently configurable display modes. Flight Interactive is the cockpit-control mode; FPS Interactive is a proposed separate mode whose design is not yet finalized:
 
 | Mode | Purpose |
 | --- | --- |
 | Telemetry | Read-only instrument dashboard |
-| Controls | Interactive touchscreen control panel |
+| Flight Interactive | Interactive ship cockpit panel: defensive status, fuel, and supported flight/system controls |
+| FPS Interactive (proposed) | Interactive panel for on-foot and EVA actions; scope and supported controls to be defined |
 | Combined | Live instruments and controls on one device |
 
 The interface will prioritize landscape tablets, legibility at a glance, large touch targets, and customizable layouts. Ship-specific profiles may be added for different cockpit configurations.
@@ -150,7 +151,7 @@ flowchart TD
     PC["Gaming PC — Star Citizen"]
     API["Official local telemetry service<br/>gRPC · TCP port 2942"]
     T1["Android tablet 1<br/>Live telemetry dashboard"]
-    T2["Android tablet 2<br/>Interactive control panel"]
+    T2["Android tablet 2<br/>Flight Interactive / future FPS Interactive"]
     PC <--> API
     API --> T1
     API <--> T2
@@ -171,7 +172,7 @@ The precise data fields and available actions will be validated against the SDK 
 | --- | --- |
 | 1. Foundation | Establish the Android project, SDK integration, connection settings, authentication, and basic telemetry streaming. Validate using the SDK mock server and a running game client. |
 | 2. Telemetry dashboard | Implement live ship and player instruments, connection status, and unavailable-data handling. |
-| 3. Control panel | Implement supported actions, state-aware buttons, action-result handling, and read-only mode. |
+| 3. Flight Interactive | Implement supported cockpit actions, state-aware buttons, action-result handling, and defensive-status instruments. FPS Interactive will be scoped separately. |
 | 4. Customization | Add configurable layouts, device modes, and ship-specific profiles. |
 | 5. Release | Build and test the APK, provide setup documentation, and publish installable releases. |
 
