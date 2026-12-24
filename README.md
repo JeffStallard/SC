@@ -96,9 +96,9 @@ Where corresponding telemetry is available, buttons will visually reflect the ac
 
 Combine read-only ship information with clickable controls. Use three visual element types: read-only instruments, momentary command buttons, and state-aware buttons/toggles. Preserve consistent positions and color conventions, with visually distinct controls and instruments. The primary cockpit page should prioritize frequently used ship controls; additional specialized pages may be designed later.
 
-- **Ship context:** controlled vehicle's name/type, current seat/role where reported, hydrogen and quantum fuel, master mode, and other selected flight readings. The current SDK reports vehicle data while controlling a vehicle, not necessarily merely while physically aboard.
+- **Ship context:** controlled vehicle's name/type, current seat/role where reported, hydrogen and quantum fuel, and other selected flight readings. The current SDK reports vehicle data while controlling a vehicle, not necessarily merely while physically aboard.
 - **Landing and access controls:** hail ATC; landing gear; VTOL; exterior doors and lights; door locking and Port Lock (lock/unlock vehicle item ports, separate from door locks). Validate the availability of each action in the running game's `ListTriggerableActions` response. Door state is exposed; Port Lock state and ATC clearance state are not documented as live fields. Port Lock is a known game control, but its availability and effectiveness through the current live telemetry action API must be tested. Keep it as an unconfirmed control without a purported live lock state until verified. Never treat a sent hail request as confirmed clearance.
-- **Flight controls:** coupled mode, cruise, G-Safe, ESP, speed limiter, navigation/SCM master mode, quantum drive, and other supported actions.
+- **Flight controls:** coupled mode, cruise, G-Safe, ESP, speed limiter, quantum drive, and other supported actions. Master Mode is excluded from both the controls and status indicators because the player controls it with the joystick and monitors it on the game HUD.
 - **Power controls:** supported system on/off toggles only; no power-pip allocation panel. Commands must be explicitly user-triggered, not automated, and state indicators must follow independently reported telemetry.
 
 #### Hull and shield status — high priority
