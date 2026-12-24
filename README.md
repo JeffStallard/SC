@@ -121,7 +121,7 @@ Use distinctive, purpose-specific icons to make controls visually distinguishabl
 | Control | Graphical treatment |
 | --- | --- |
 | Hail ATC | Radio icon at rest; change to an illuminated transmitting-radio icon with broadcast waves while the user's finger is pressing it, and restore the resting icon on release/cancel. Issue a single supported ATC command per completed tap, not repeated commands while held. This is local press feedback, not confirmation of transmission or ATC clearance. |
-| Landing gear | Gear strut/wheel folded horizontally for UP (retracted); strut/wheel vertically deployed for DOWN. Show a distinct graphical transition when deploying/retracting. |
+| Landing gear | Depict a recognizable landing gear assembly, not just a circle: a fixed airframe mounting plate and hinge, an articulated support brace, telescoping shock strut, axle fork, and tire with a visible hub and tread. Rotate the assembly horizontally into the gear bay for [UP (retracted)](assets/icons/landing-gear-up.svg), or vertically downward for [DOWN (deployed)](assets/icons/landing-gear-down.svg). Keep the button icon-only, and show a distinct graphical transition when deploying/retracting. |
 | VTOL | Engine/nozzle with exhaust directed horizontally in normal flight and vertically downward in VTOL mode; show an explicit graphical transitioning state when moving between orientations. |
 | Exterior doors | A pair of exterior doors visibly closed together or opened apart. |
 | Door locks | Closed-shackle padlock for LOCKED; visibly open shackle for UNLOCKED. |
