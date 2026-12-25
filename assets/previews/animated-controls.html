@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SC Interactive control animation prototype</title><style>body{margin:0;background:#0a1119;color:#e5f0f4;font-family:system-ui,sans-serif;}main{max-width:850px;margin:0 auto;padding:12px}</style></head><body><main>
+<div id="sc-animation-demo" class="viz-dotted-background">
+  <div class="sc-panel">
+    <header class="sc-header">
+      <div><div class="sc-name">CONTROL ANIMATIONS</div><div class="sc-sub">Simulated telemetry � no game connection</div></div>
+      <span class="sc-connection" id="sca-connection">? LINKED</span>
+    </header>
+    <div class="sc-tools">
+      <button type="button" id="sca-external">Simulate PC control change</button>
+      <button type="button" id="sca-connect">Disconnect telemetry</button>
+    </div>
+    <h3>FLIGHT INTERACTIVE</h3>
+    <div class="sc-grid">
+      <div class="sc-cell"><button type="button" class="sc-key" data-action="gear" data-state="off" aria-label="Toggle landing gear" aria-pressed="false">
+        <svg viewBox="0 0 156 136" aria-hidden="true">
+          <path d="M16 14H140L147 22V30H9V22Z" class="sc-solid" stroke-width="2.5"/>
+          <path d="M47 30H83L73 50H57Z" class="sc-solid" stroke-width="2"/>
+          <g transform="translate(0 14)"><g class="sc-gear-rotor">
+            <path d="M65 41L84 57L68 73" fill="none" stroke-width="3.5"/>
+            <rect x="58" y="38" width="14" height="29" rx="3" class="sc-solid" stroke-width="2.5"/>
+            <rect x="62" y="67" width="6" height="14" rx="1.5" class="sc-bright" stroke-width="1.5"/>
+            <circle cx="65" cy="92" r="15" class="sc-tire" stroke-width="5"/><circle cx="65" cy="92" r="8" class="sc-solid" stroke-width="2"/>
+            <path d="M60 79V90Q60 94 65 94H70V79" fill="none" stroke-width="3.5"/>
+            <circle cx="65" cy="92" r="2.5" class="sc-bright" stroke="none"/>
+            <path d="M52 84L55 86M52 100L55 98M65 107V103M78 84L75 86M78 100L75 98" fill="none" stroke-width="1.5"/>
+          </g></g><circle cx="65" cy="50" r="5" class="sc-bright" stroke-width="2"/>
+        </svg><span class="sc-unknown" aria-hidden="true">?</span></button><span class="sc-label">Landing gear</span><span class="sc-state" data-caption="gear">Retracted</span></div>
+      <div class="sc-cell"><button type="button" class="sc-key" data-action="vtol" data-state="off" aria-label="Toggle VTOL" aria-pressed="false">
+        <svg viewBox="0 0 156 136" aria-hidden="true">
+          <path d="M25 21H130L140 29V34H15V29Z" class="sc-solid" stroke-width="2.5"/><path d="M70 34V48M86 34V48" stroke-width="4" fill="none"/>
+          <g class="sc-vtol-rotor"><path d="M35 47H83L95 55V76L83 84H35L26 74V57Z" class="sc-solid" stroke-width="3"/><path d="M33 57H81M33 65H81M33 73H81" stroke-width="2.5" fill="none"/><path d="M95 55L109 49V82L95 76Z" class="sc-solid" stroke-width="3"/><path d="M115 56L141 65L115 75Z" class="sc-exhaust" stroke-width="2"/><path d="M111 61L128 65L111 70Z" class="sc-bright" stroke="none"/></g><circle cx="78" cy="65" r="6" class="sc-bright" stroke-width="2"/>
+        </svg><span class="sc-unknown" aria-hidden="true">?</span></button><span class="sc-label">VTOL</span><span class="sc-state" data-caption="vtol">Horizontal thrust</span></div>
+      <div class="sc-cell"><button type="button" class="sc-key" data-action="doors" data-state="off" aria-label="Toggle exterior doors" aria-pressed="false">
+        <svg viewBox="0 0 156 136" aria-hidden="true"><rect x="21" y="16" width="114" height="103" rx="5" fill="none" stroke-width="4"/><path d="M16 28H27M16 108H27M129 28H140M129 108H140" stroke-width="3" fill="none"/><rect x="31" y="27" width="94" height="81" rx="3" class="sc-tire" stroke-width="2"/>
+          <g class="sc-door-left"><path d="M32 29H78V106H32Z" class="sc-solid" stroke-width="3"/><path d="M47 42H63V93H47ZM69 60V76" fill="none" stroke-width="2"/></g><g class="sc-door-right"><path d="M78 29H124V106H78Z" class="sc-solid" stroke-width="3"/><path d="M93 42H109V93H93ZM87 60V76" fill="none" stroke-width="2"/></g>
+        </svg><span class="sc-unknown" aria-hidden="true">?</span></button><span class="sc-label">Exterior doors</span><span class="sc-state" data-caption="doors">Closed</span></div>
+      <div class="sc-cell"><button type="button" class="sc-key" data-action="locks" data-state="off" aria-label="Toggle door locks" aria-pressed="false">
+        <svg viewBox="0 0 156 136" aria-hidden="true"><g class="sc-lock-shackle"><path d="M54 65V39C54 23 64 15 78 15S102 23 102 39V65" fill="none" stroke-width="10"/><path d="M54 64V39C54 23 64 15 78 15S102 23 102 39V65" fill="none" stroke-width="2" class="sc-highlight"/></g><rect x="40" y="60" width="76" height="59" rx="8" class="sc-solid" stroke-width="4"/><circle cx="78" cy="80" r="7" class="sc-bright" stroke="none"/><path d="M78 85V100" stroke-width="5"/></svg><span class="sc-unknown" aria-hidden="true">?</span></button><span class="sc-label">Door locks</span><span class="sc-state" data-caption="locks">Locked</span></div>
+      <div class="sc-cell"><button type="button" class="sc-key" data-action="lights" data-state="off" aria-label="Toggle exterior lights" aria-pressed="false">
+        <svg viewBox="0 0 156 136" aria-hidden="true"><g class="sc-light-rays"><path d="M103 51L142 22M112 64H150M103 78L142 107" fill="none" stroke-width="4"/><path d="M107 56L143 42V86L107 72Z" class="sc-beam" stroke="none"/></g><path d="M17 51H73L88 36H105V93H88L73 78H17Z" class="sc-solid" stroke-width="4"/><path d="M27 54V75M35 54V75M43 54V75M51 54V75M87 36V93" stroke-width="3" fill="none"/><path d="M105 42V87" class="sc-lens" stroke-width="6"/><rect x="57" y="56" width="12" height="8" rx="3" class="sc-bright" stroke="none"/></svg><span class="sc-unknown" aria-hidden="true">?</span></button><span class="sc-label">Exterior lights</span><span class="sc-state" data-caption="lights">Off</span></div>
+      <div class="sc-cell"><button type="button" class="sc-key sc-momentary" data-action="atc" aria-label="Hail ATC; hold for transmission feedback">
+        <svg viewBox="0 0 156 136" aria-hidden="true"><path d="M56 15H65V41H56Z" class="sc-solid" stroke-width="3"/><path d="M48 17H73" stroke-width="4"/><rect x="38" y="39" width="49" height="82" rx="7" class="sc-solid" stroke-width="3.5"/><rect x="46" y="48" width="33" height="19" rx="3" class="sc-radio-screen" stroke-width="2"/><path d="M49 80H76M49 87H76M49 94H76" stroke-width="3"/><circle cx="62" cy="107" r="5" class="sc-bright" stroke="none"/><g class="sc-radio-waves"><path class="sc-wave-one" d="M83 28Q100 39 83 50"/><path class="sc-wave-two" d="M93 19Q122 39 93 59"/><path class="sc-wave-three" d="M103 10Q144 39 103 68"/></g></svg><span class="sc-unknown" aria-hidden="true">?</span></button><span class="sc-label">Hail ATC</span><span class="sc-state" data-caption="atc">Hold to preview</span></div>
+    </div>
+    <h3>FPS INTERACTIVE</h3>
+    <div class="sc-grid sc-fps-grid">
+      <div class="sc-cell"><button type="button" class="sc-key sc-momentary" data-action="flashlight" aria-label="Toggle personal flashlight; current state unknown">
+        <svg viewBox="0 0 156 136" aria-hidden="true"><g class="sc-light-rays"><path d="M103 51L142 22M112 64H150M103 78L142 107" fill="none" stroke-width="4"/><path d="M107 56L143 42V86L107 72Z" class="sc-beam" stroke="none"/></g><path d="M17 51H73L88 36H105V93H88L73 78H17Z" class="sc-solid" stroke-width="4"/><path d="M27 54V75M35 54V75M43 54V75M51 54V75M87 36V93" stroke-width="3" fill="none"/><path d="M105 42V87" class="sc-lens" stroke-width="6"/><rect x="57" y="56" width="12" height="8" rx="3" class="sc-bright" stroke="none"/></svg><span class="sc-unknown" aria-hidden="true">?</span></button><span class="sc-label">Flashlight</span><span class="sc-state" data-caption="flashlight">State unknown</span></div>
+      <div class="sc-cell"><button type="button" class="sc-key sc-momentary" data-action="visor" aria-label="Wipe visor">
+        <svg viewBox="0 0 156 136" aria-hidden="true"><defs><clipPath id="sc-visor-clip"><rect x="25" y="39" width="106" height="60" rx="15"/></clipPath></defs><path d="M25 104V61C25 31 43 17 78 17S131 31 131 61V104L110 118H46Z" class="sc-solid" stroke-width="3"/><rect x="25" y="39" width="106" height="60" rx="15" class="sc-tire" stroke-width="3"/><path d="M36 44L52 41M34 52L67 42" class="sc-visor-glint" stroke-width="2"/><g clip-path="url(#sc-visor-clip)"><g class="sc-visor-sweep"><path d="M35 87L45 56Q48 48 52 53L50 67L58 40Q61 34 65 39L61 65L69 37Q73 32 77 38L71 66L79 43Q83 38 87 44L81 70L89 54Q93 50 96 55L88 86L77 103H51Z" class="sc-glove" stroke-width="2.5"/><path d="M35 87L51 103H77L88 86" stroke-width="3" fill="none"/><path d="M91 46L101 40M93 68L105 65" stroke-width="2.8" fill="none"/></g></g></svg><span class="sc-unknown" aria-hidden="true">?</span></button><span class="sc-label">Wipe visor</span><span class="sc-state" data-caption="visor">Momentary</span></div>
+    </div>
+    <div class="sc-result" id="sca-result" role="status" aria-live="polite">Tap a control to try its animation. Hold the radio or personal flashlight to see press feedback.</div>
+  </div>
+</div>
+<style>
+#sc-animation-demo{color-scheme:dark; padding:12px; border-radius:14px; font-family:system-ui,sans-serif; box-sizing:border-box;}
+#sc-animation-demo *{box-sizing:border-box}
+#sc-animation-demo .sc-panel{--ink:#80e7f5;--surface:#0c1924;--surface-2:#142a38;--bright:#b9f3f9;--active:#8df3bb;--warn:#f2bd79;background:#08131e;color:#e5f0f4;border:1px solid #264454;border-radius:13px;max-width:760px;margin:auto;padding:16px;overflow:hidden}
+#sc-animation-demo .sc-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+#sc-animation-demo .sc-name{font-size:14px;letter-spacing:1.5px;color:var(--ink);font-weight:750}
+#sc-animation-demo .sc-sub{font-size:12px;color:#a2b7c2;margin-top:3px}
+#sc-animation-demo .sc-connection{font-size:11px;color:var(--active);letter-spacing:.9px;white-space:nowrap;padding-top:2px}
+#sc-animation-demo .sc-panel.sc-offline .sc-connection{color:var(--warn)}
+#sc-animation-demo .sc-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+#sc-animation-demo .sc-tools button{font:inherit;font-size:12px;font-weight:600;background:var(--surface-2);color:#d2eef3;border:1px solid #355362;padding:9px 11px;border-radius:6px;min-height:44px;cursor:pointer}
+#sc-animation-demo .sc-tools button:disabled{opacity:.4;cursor:default}
+#sc-animation-demo h3{font-size:12px;letter-spacing:1.4px;font-weight:650;color:#a2bcc8;margin:0 0 9px}
+#sc-animation-demo h3:not(:first-child){margin-top:8px}
+#sc-animation-demo .sc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:19px}
+#sc-animation-demo .sc-cell{min-width:0;text-align:center}
+#sc-animation-demo .sc-key{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:1.32;width:100%;min-height:75px;border:1px solid #38586a;border-radius:10px;background:linear-gradient(145deg,#142b3a,#0b1924);color:var(--ink);padding:7px;overflow:hidden;touch-action:manipulation;user-select:none;cursor:pointer;transition:border-color .15s,background .15s;}
+#sc-animation-demo .sc-key.pressed{background:#1d4152;border-color:#95f3fa}
+#sc-animation-demo .sc-key[data-state="on"]{color:var(--active);border-color:#4b876b}
+#sc-animation-demo .sc-key[data-state^="moving"]{color:var(--warn);border-color:var(--warn)}
+#sc-animation-demo .sc-key:disabled{cursor:default;opacity:.45;border-color:#627382;color:#93a2aa;}
+#sc-animation-demo button:focus-visible{outline:3px solid #f4dd8f;outline-offset:2px}
+#sc-animation-demo .sc-key svg{width:100%;height:100%;max-height:132px;color:inherit;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;fill:none;pointer-events:none}
+#sc-animation-demo .sc-solid{fill:#225364}
+#sc-animation-demo .sc-bright{fill:var(--bright)}
+#sc-animation-demo .sc-tire{fill:#0e2530}
+#sc-animation-demo .sc-highlight{stroke:#b9f3f9}
+#sc-animation-demo .sc-exhaust{fill:color-mix(in srgb,currentColor 23%,transparent)}
+#sc-animation-demo .sc-label{display:block;font-size:12px;font-weight:650;color:#e4eef4;margin-top:6px}
+#sc-animation-demo .sc-state{display:block;min-height:16px;margin-top:2px;font-size:11px;color:#aac2cf}
+#sc-animation-demo .sc-unknown{position:absolute;right:9px;top:5px;font-size:24px;line-height:1;color:#dbe4e9;font-weight:700;display:none}
+#sc-animation-demo .sc-key[data-state="unknown"] .sc-unknown,#sc-animation-demo .sc-key:disabled .sc-unknown{display:block}
+#sc-animation-demo [data-action="flashlight"] .sc-unknown{display:block;font-size:18px;color:#f2bd79}
+#sc-animation-demo .sc-key[data-state="unknown"] svg{opacity:.28}
+#sc-animation-demo .sc-key:disabled *,#sc-animation-demo .sc-key:disabled{animation:none!important;transition:none!important}
+#sc-animation-demo .sc-gear-rotor{transform-origin:65px 36px;transform:rotate(-90deg);transition:transform .36s cubic-bezier(.2,.7,.2,1)}
+#sc-animation-demo [data-action="gear"][data-state="on"] .sc-gear-rotor{transform:rotate(0deg)}
+#sc-animation-demo [data-action="gear"][data-state^="moving"] .sc-gear-rotor{transform:rotate(-45deg)}
+#sc-animation-demo .sc-vtol-rotor{transform-origin:78px 65px;transform:rotate(0deg);transition:transform .36s cubic-bezier(.2,.7,.2,1)}
+#sc-animation-demo [data-action="vtol"][data-state="on"] .sc-vtol-rotor{transform:rotate(90deg)}
+#sc-animation-demo [data-action="vtol"][data-state^="moving"] .sc-vtol-rotor{transform:rotate(45deg)}
+#sc-animation-demo .sc-door-left,#sc-animation-demo .sc-door-right{transition:transform .33s cubic-bezier(.2,.7,.2,1)}
+#sc-animation-demo [data-action="doors"][data-state="on"] .sc-door-left{transform:translateX(-22px)}
+#sc-animation-demo [data-action="doors"][data-state="on"] .sc-door-right{transform:translateX(22px)}
+#sc-animation-demo .sc-lock-shackle{transform-origin:54px 65px;transition:transform .29s cubic-bezier(.2,.7,.2,1)}
+#sc-animation-demo [data-action="locks"][data-state="on"] .sc-lock-shackle{transform:translateY(-2px) rotate(-21deg)}
+#sc-animation-demo .sc-light-rays{opacity:0;transition:opacity .22s ease}
+#sc-animation-demo [data-action="lights"][data-state="on"] .sc-light-rays,#sc-animation-demo [data-action="flashlight"].pressed .sc-light-rays{opacity:1}
+#sc-animation-demo .sc-beam{fill:color-mix(in srgb,currentColor 22%,transparent)}
+#sc-animation-demo .sc-lens{stroke:#315868;transition:stroke .22s}
+#sc-animation-demo [data-action="lights"][data-state="on"] .sc-lens,#sc-animation-demo [data-action="flashlight"].pressed .sc-lens{stroke:#deffbd}
+#sc-animation-demo .sc-radio-screen{fill:#164151;transition:fill .1s}
+#sc-animation-demo [data-action="atc"].pressed .sc-radio-screen{fill:#b1ffd9}
+#sc-animation-demo .sc-radio-waves{opacity:0;fill:none;stroke-width:3}
+#sc-animation-demo [data-action="atc"].pressed .sc-radio-waves{opacity:1}
+#sc-animation-demo [data-action="atc"].pressed .sc-radio-waves path{animation:sc-waves 1s ease-in-out infinite}
+#sc-animation-demo [data-action="atc"].pressed .sc-wave-two{animation-delay:.14s}
+#sc-animation-demo [data-action="atc"].pressed .sc-wave-three{animation-delay:.28s}
+@keyframes sc-waves{0%,100%{opacity:.18}50%{opacity:1}}
+#sc-animation-demo .sc-visor-glint{stroke:#7eacb5}
+#sc-animation-demo .sc-glove{fill:#3b6c79}
+#sc-animation-demo .sc-visor-sweep{transform:translateX(-13px);transform-origin:center;opacity:.85}
+#sc-animation-demo [data-action="visor"].wiping .sc-visor-sweep{animation:sc-wipe .65s ease-in-out 1}
+@keyframes sc-wipe{0%{transform:translateX(-13px)}55%{transform:translateX(43px)}100%{transform:translateX(-13px)}}
+#sc-animation-demo .sc-result{min-height:35px;color:#c8dfe9;border-top:1px solid #264454;padding-top:10px;font-size:12px;line-height:1.5}
+@media(max-width:480px){#sc-animation-demo{padding:6px}#sc-animation-demo .sc-panel{padding:11px}#sc-animation-demo .sc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#sc-animation-demo .sc-header{gap:6px}#sc-animation-demo .sc-name{font-size:12px}#sc-animation-demo .sc-connection{font-size:10px}}
+@media(prefers-reduced-motion:reduce){#sc-animation-demo *,#sc-animation-demo *::before,#sc-animation-demo *::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}
+</style>
+<script>
+(() => {
+  const root = document.getElementById('sc-animation-demo');
+  const panel = root.querySelector('.sc-panel');
+  const result = root.querySelector('#sca-result');
+  const connect = root.querySelector('#sca-connect');
+  const external = root.querySelector('#sca-external');
+  const controls = Object.fromEntries([...root.querySelectorAll('[data-action]')].map(b => [b.dataset.action,b]));
+  const captions = Object.fromEntries([...root.querySelectorAll('[data-caption]')].map(c => [c.dataset.caption,c]));
+  const stateful = ['gear','vtol','doors','locks','lights'];
+  const labels = {gear:'Landing gear',vtol:'VTOL',doors:'Exterior doors',locks:'Door locks',lights:'Exterior lights',atc:'Hail ATC',flashlight:'Personal flashlight',visor:'Wipe visor'};
+  const stateText = {gear:{off:'Retracted',on:'Deployed','moving-on':'Deploying','moving-off':'Retracting'},vtol:{off:'Horizontal thrust',on:'Vertical thrust','moving-on':'Transitioning','moving-off':'Transitioning'},doors:{off:'Closed',on:'Open'},locks:{off:'Locked',on:'Unlocked'},lights:{off:'Off',on:'On'}};
+  // Rendering consumes independent telemetry snapshots. A button press itself
+  // never changes a persistent state; only the mock transport calls this renderer.
+  let reported = Object.fromEntries(stateful.map(id => [id,'off']));
+  let connected = true, generation = 0;
+  const pending = new Set();
+  const timers = new Set();
+  function later(fn, delay) { const epoch=generation; const t=setTimeout(()=>{timers.delete(t);if(epoch===generation)fn()},delay);timers.add(t); }
+  function say(message) { result.textContent=message; }
+  function renderTelemetry(patch) {
+    Object.assign(reported,patch);
+    stateful.forEach(id=>{
+      const b=controls[id], value=connected ? reported[id] : 'unknown';
+      b.dataset.state=value;
+      if(value==='on'||value==='off')b.setAttribute('aria-pressed',String(value==='on'));else b.removeAttribute('aria-pressed');
+      captions[id].textContent=value==='unknown'?'Unknown':stateText[id][value];
+      b.setAttribute('aria-label',`${labels[id]}: ${captions[id].textContent}; toggle`);
+    });
+  }
+  function mockGameTransition(id, target) {
+    if(!connected || pending.has(id))return;
+    pending.add(id);
+    later(()=>{
+      if(id==='gear'||id==='vtol') {
+        // The intermediate pose is symbolic, not a measured percentage.
+        renderTelemetry({[id]:`moving-${target}`});
+        later(()=>{renderTelemetry({[id]:target});pending.delete(id);say(`${labels[id]}: simulated telemetry confirmed ${captions[id].textContent.toLowerCase()}.`)},600);
+      } else {
+        renderTelemetry({[id]:target});pending.delete(id);say(`${labels[id]}: simulated telemetry confirmed ${captions[id].textContent.toLowerCase()}.`);
+      }
+    },150);
+  }
+  function requestAction(id) {
+    if(!connected)return;
+    if(stateful.includes(id)) {
+      if(pending.has(id)) {say(`${labels[id]}: awaiting simulated telemetry.`);return;}
+      say(`${labels[id]}: one simulated request; awaiting telemetry.`);
+      mockGameTransition(id,reported[id]==='on'?'off':'on');
+      return;
+    }
+    if(id==='visor') {
+      const b=controls.visor;b.classList.remove('wiping');void b.offsetWidth;b.classList.add('wiping');
+      say('Wipe visor: one simulated request; animation acknowledges the tap only.');
+    } else if(id==='atc')say('Hail ATC: one simulated request; no clearance confirmed.');
+    else say('Personal flashlight: one simulated request; actual state remains unknown.');
+  }
+  controls.visor.addEventListener('animationend',e=>{if(e.animationName==='sc-wipe')controls.visor.classList.remove('wiping');});
+  Object.entries(controls).forEach(([id,b])=>{
+    let pointer=null, keyboard=null;
+    function release(){b.classList.remove('pressed');}
+    function inside(e){const box=b.getBoundingClientRect();return e.clientX>=box.left&&e.clientX<box.right&&e.clientY>=box.top&&e.clientY<box.bottom;}
+    function cancelPress(){const captured=pointer;pointer=null;keyboard=null;release();if(captured!==null&&b.hasPointerCapture(captured))b.releasePointerCapture(captured);}
+    b.addEventListener('pointerdown',e=>{
+      if(!connected||b.disabled||!e.isPrimary||e.button!==0||pointer!==null)return;
+      pointer=e.pointerId;b.setPointerCapture(pointer);b.classList.add('pressed');
+    });
+    b.addEventListener('pointerup',e=>{
+      if(pointer!==e.pointerId)return;
+      pointer=null;release();if(inside(e)&&!b.disabled)requestAction(id);
+    });
+    b.addEventListener('pointermove',e=>{if(pointer===e.pointerId&&!inside(e))cancelPress()});
+    b.addEventListener('pointercancel',cancelPress);
+    b.addEventListener('lostpointercapture',()=>{pointer=null;release()});
+    b.addEventListener('sc-reset-press',cancelPress);
+    b.addEventListener('keydown',e=>{
+      if(e.key!==' '&&e.key!=='Enter')return;e.preventDefault();
+      if(e.repeat||keyboard!==null||b.disabled)return;keyboard=e.key;b.classList.add('pressed');
+    });
+    b.addEventListener('keyup',e=>{if(keyboard!==e.key)return;e.preventDefault();keyboard=null;release();if(!b.disabled)requestAction(id);});
+    b.addEventListener('blur',()=>{keyboard=null;release()});
+    // Accessibility activation without an actual pointer or keyboard event.
+    b.addEventListener('click',e=>{if(e.detail===0&&keyboard===null&&pointer===null&&!b.disabled)requestAction(id)});
+  });
+  external.addEventListener('click',()=>{
+    if(!connected)return;
+    say('Simulating an external joystick/keyboard state change; no tablet action sent.');
+    stateful.forEach(id=>mockGameTransition(id,reported[id]==='on'?'off':'on'));
+  });
+  connect.addEventListener('click',()=>{
+    connected=!connected;generation++;timers.forEach(clearTimeout);timers.clear();pending.clear();
+    panel.classList.toggle('sc-offline',!connected);
+    root.querySelector('#sca-connection').textContent=connected?'? LINKED':'	 OFFLINE';
+    connect.textContent=connected?'Disconnect telemetry':'Reconnect telemetry';external.disabled=!connected;
+    Object.values(controls).forEach(b=>{b.dispatchEvent(new Event('sc-reset-press'));b.disabled=!connected;b.classList.remove('pressed','wiping');});
+    if(connected) {
+      // A fresh mock snapshot after reconnect; never replay delayed commands.
+      reported=Object.fromEntries(stateful.map(id=>[id,'off']));
+      say('Fresh simulated snapshot received. Previous requests were discarded.');
+    }else say('Telemetry disconnected. Confirmed states are unknown; controls are disabled.');
+    renderTelemetry({});
+    captions.atc.textContent=connected?'Hold to preview':'Unavailable';
+    captions.flashlight.textContent=connected?'State unknown':'Unavailable';
+    captions.visor.textContent=connected?'Momentary':'Unavailable';
+  });
+  renderTelemetry({});
+})();
+</script>
+</main></body></html>
