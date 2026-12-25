@@ -131,6 +131,25 @@ Provide distinct unknown or unavailable icon variants (for example, a gray icon 
 
 References: [VehicleState](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/vehiclestate/), [VehicleShields](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/vehicleshields/), [VehiclePowerState](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/vehiclepowerstate/), and [Telemetry service](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/telemetry/).
 
+### Animated graphical controls
+
+Use short, purposeful animations without changing the size or position of any control. Deliver the requested action immediately upon a completed deliberate tap; do not wait for an animation. Animate sustained state changes only from independently confirmed incoming telemetry, regardless of whether the change originated on the tablet, keyboard or joystick. For reported deployment/retraction transitions, a distinct intermediate icon pose denotes an in-progress state; it is not a measurement of percentage deployed unless the game provides actual progress. Settle at the reported final state. Where state is unknown or unavailable (including stale/disconnected telemetry), stop state animation, remove confirmed-state styling, and show the unknown/disabled variant. Do not optimistically flip a state after sending a command.
+
+| Control | Animation |
+| --- | --- |
+| Landing gear | Rotate the detailed gear assembly around its hinge from horizontally retracted to vertically deployed or vice versa; animate to a distinct intermediate orientation while deployment/retraction is reported. |
+| VTOL | Rotate the engine and exhaust direction 90 degrees between horizontal thrust and downward thrust; distinguish reported transitions. |
+| Exterior doors | Slide the two door panels apart/together when the reported door state changes. |
+| Door locks | Move the padlock shackle between closed and open based on reported lock state. |
+| Exterior lights | Gradually fade flashlight rays in/out based on independently confirmed vehicle lights state. |
+| Hail ATC | Illuminate the radio and animate outward transmission waves only while pressed; restore immediately on release/cancel. This is press feedback only; send at most one action per completed tap, not while held. |
+| Personal flashlight (FPS) | Illuminate/fade the rays during local press feedback, return to resting graphic on release/cancel, and retain an explicit unknown state; personal flashlight state is not documented. |
+| Wipe visor (FPS) | One gloved-hand sweep across the visor after a completed deliberate tap; return to rest automatically. It acknowledges the requested wipe, not confirmed visor state. |
+
+Honor reduced-motion accessibility preferences by substituting immediate final poses/press illumination for motion. Do not run continuous decorative animations or repeat game commands while held. Cancellation, loss of connection or unavailable actions must stop local animation appropriately and never queue/replay commands. Preserve a visible state cue independent of color, including in reduced-motion mode.
+
+An executable, self-contained [animation prototype](https://github.com/JeffStallard/SC/blob/main/assets/previews/animated-controls.html) with **simulated telemetry only** and an accompanying [interaction test](https://github.com/JeffStallard/SC/blob/main/assets/previews/test-animated-controls.cjs) are checked into the repository. The prototype includes a mock incoming-state renderer, simulated external changes and disconnection, and demonstrates the agreed graphics without contacting the game. The initial motion durations are prototype choices (roughly 220–360 ms for confirmed icon transitions and a 650 ms visor sweep), not promises of the real game's component transition duration. The native Android app scaffold is still pending issue #5; these animations must be integrated into the actual UI when implementing #3 and #4, and validated on both tablets.
+
 ### FPS Interactive — design in progress
 
 Provide the following five requested actions for on-foot and EVA gameplay, in fixed, individually accessible button positions. The read-only player dashboard remains independent. These are requested design requirements, subject to verification in the live game; do not imply that all five commands are currently usable.
