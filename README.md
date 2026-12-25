@@ -61,7 +61,7 @@ Arrange the read-only screen by potential impact on the player, with the greates
 | --- | --- | --- |
 | 1 — Critical survival | Helmet on/off/unknown; breathable atmosphere; health; blood oxygen; core body temperature; external temperature; ambient radiation rate; atmospheric pressure | Large, high-contrast, instantly readable indicators. Give helmet state, health and oxygen the strongest emphasis. Keep environmental readings together. |
 | 2 — Operational / affects the player | Heart rate; hunger; hydration; intoxication severity; CrimeStat; armistice-zone status; tracked mission title, current objective, objective progress and countdown when applicable | Medium-sized gauges and a dedicated mission panel. |
-| 3 — Context / nice to know | Named location hierarchy; local gravity; server FPS | Compact persistent header or footer. |
+| 3 — Context / nice to know | Named location hierarchy; estimated local daylight/night state and remaining duration; local gravity; server FPS | Compact persistent header or footer. |
 
 A metric in a lower tier may become urgent: for example, near-depleted food or hydration or an overdose must be highlighted in its existing location when validated game-state thresholds are available. Change color, icon, severity label, or border within the fixed field; do not automatically move, resize, hide, reorder, or duplicate fields. Use explicit labels and symbols in addition to color. Do not guess danger thresholds from real-world medicine or physics; validate against Star Citizen behavior and the target SDK.
 
@@ -71,6 +71,7 @@ Additional supported fields:
 - Ambient radiation rate: `actor.environment.ambient_radiation_rate`; validate the game's units and scale before labeling or applying thresholds.
 - Atmospheric pressure: `actor.vitals.pressure` (atm).
 - Local gravity: `actor.vitals.gravity` (G).
+- **Estimated local light:** When the player is within a planet or moon atmosphere and the required inputs are available, estimate DAY/NIGHT and the approximate time remaining until the next transition from the server-synchronized game clock, celestial-body rotation/day-cycle data, and the player's surface position. Label the result **ESTIMATED**; never present it as direct telemetry. The current documented SDK does not provide a day/night flag, solar angle, daylight duration, or player coordinates, so show UNKNOWN until those inputs are available or a validated position source is added. Do not display a countdown when its uncertainty is too large.
 - CrimeStat: `actor.state.crime_stat`.
 - Armistice-zone status: `actor.state.location.armistice_zone`.
 - Server FPS: `game.debug.server.fps` (only when telemetry debug information is enabled and the server reports the statistic).
