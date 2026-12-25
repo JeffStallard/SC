@@ -143,7 +143,7 @@ Provide the following five requested actions for on-foot and EVA gameplay, in fi
 | Equip MedPen | The player requests the action normally bound to keyboard **4**, which equips a MedPen without administering it. The precise internal key-binding name is unverified; searches of the captured LIVE API action catalog for medical, MedPen, consumable/selection and gadget terms did not identify a matching player action (mining consumables are unrelated). Verify against the target client's action list and key bindings; provide the configurable ordinary keyboard mapping as a fallback if permitted and compatible. |
 | Wipe Visor | `visor_wipe` appears in the captured action catalog. Momentary, one command per completed tap. |
 
-Discover supported commands using `ListTriggerableActions`; verify identifiers, availability and effectiveness with the target build. Offer a configurable keyboard fallback for unavailable action API commands; keep the buttons disabled in their assigned positions when neither input method is usable. For actions without independently confirmed resulting state, use momentary press feedback rather than claiming an ON/OFF state. Keep the manual Flight Interactive switch in the common header. Detailed graphical layout and a separate enhancement issue are pending design review.
+Discover supported commands using `ListTriggerableActions`; verify identifiers, availability and effectiveness with the target build. Offer a configurable keyboard fallback for unavailable action API commands; keep the buttons disabled in their assigned positions when neither input method is usable. For actions without independently confirmed resulting state, use momentary press feedback rather than claiming an ON/OFF state. Keep the manual Flight Interactive switch in the common header. Detailed graphical layout and implementation remain pending; requirements and acceptance criteria are tracked in [enhancement issue #4](https://github.com/JeffStallard/SC/issues/4).
 
 References: [Official telemetry action documentation](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/telemetry/), [community-captured LIVE action catalog (build 13468618)](https://github.com/Sokren/sc-telemetry-deck/blob/main/schema/actions.json), and [project telemetry inventory](https://github.com/JeffStallard/SC/issues/2).
 
@@ -202,7 +202,7 @@ The precise data fields and available actions will be validated against the SDK 
 | --- | --- |
 | 1. Foundation | Establish the Android project, SDK integration, connection settings, authentication, and basic telemetry streaming. Validate using the SDK mock server and a running game client. |
 | 2. Telemetry dashboard | Implement live ship and player instruments, connection status, and unavailable-data handling. |
-| 3. Flight Interactive | Implement supported cockpit actions, state-aware buttons, action-result handling, defensive-status instruments and the shared manual keyboard-mapping fallback (subject to input compatibility validation). FPS Interactive will be scoped separately. |
+| 3. Flight Interactive | Implement supported cockpit actions, state-aware buttons, action-result handling, defensive-status instruments and the shared manual keyboard-mapping fallback (subject to input compatibility validation). FPS Interactive is tracked separately in [issue #4](https://github.com/JeffStallard/SC/issues/4). |
 | 4. Customization | Add configurable layouts, device modes, and ship-specific profiles. |
 | 5. Release | Build and test the APK, provide setup documentation, and publish installable releases. |
 
